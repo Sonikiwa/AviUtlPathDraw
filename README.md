@@ -1,6 +1,6 @@
 # AviUtlPathDraw（AviUtlPass / Path Draw）
 
-[試用版をダウンロード](https://github.com/GGAkyo/AviUtlPathDraw/releases/latest)
+[試用版をダウンロード](https://github.com/Sonikiwa/AviUtlPathDraw/releases/latest)
 
 AviUtl 1.x用のパス描画プラグインです。キャンバスで点を編集して線・曲線を描き、線幅・RGB・丸い線端・塗りつぶしを調整します。開発時のフォルダー名はAviUtlPassです。AviUtl2には対応していません。
 
@@ -18,7 +18,7 @@ AviUtl 1.x用のパス描画プラグインです。キャンバスで点を編�
 Visual StudioのC++ x86環境とCMakeを使います。依存元はBlend2DとAsmJitです。
 
 ```powershell
-git clone --recurse-submodules https://github.com/GGAkyo/AviUtlPathDraw.git
+git clone --recurse-submodules https://github.com/Sonikiwa/AviUtlPathDraw.git
 cd AviUtlPathDraw
 cmake -S . -B build -A Win32
 cmake --build build --config Release
