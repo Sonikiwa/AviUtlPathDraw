@@ -1,8 +1,19 @@
 #include <windows.h>
+#pragma code_page(65001)
 
 100 DIALOGEX 0, 0, 300, 300
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
 CAPTION "Path Draw Canvas"
+MENU 101
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
+END
+101 MENU
+BEGIN
+    POPUP "ファイル(&F)"
+    BEGIN
+        MENUITEM "開く(&O)...", 101
+        MENUITEM "名前を付けて保存(&S)...", 102
+        MENUITEM "レイヤー用データ ID をコピー(&I)", 103
+    END
 END

@@ -1,0 +1,23 @@
+--track0:Data ID,0,999999,0,1
+
+local id = math.floor(obj.track0)
+if id == 0 then return end
+
+if type(path_draw_canvas_render) ~= "function" then
+    local folder = obj.getinfo("script_path")
+    local plugin = "\\Plugins\\pathdraw\\path_draw.auf"
+    local loader = package.loadlib(folder .. "\\.." .. plugin, "luaopen_path_draw_canvas")
+    if not loader then
+        loader = package.loadlib(folder .. "\\..\\.." .. plugin, "luaopen_path_draw_canvas")
+    end
+    if not loader then error("PathDraw Canvas: path_draw.auf could not be loaded") end
+    path_draw_canvas_render = loader()
+    if not path_draw_canvas_render then error("PathDraw Canvas: Lua 5.1 is unavailable") end
+end
+
+obj.setoption("drawtarget", "tempbuffer", obj.screen_w, obj.screen_h)
+obj.load("tempbuffer")
+local data, w, h = obj.getpixeldata("alloc")
+if data and w == obj.screen_w and h == obj.screen_h and path_draw_canvas_render(id, data, w, h) then
+    obj.putpixeldata(data)
+end

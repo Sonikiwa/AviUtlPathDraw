@@ -7,9 +7,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - run: cmake -S . -B build -A Win32
-      - run: cmake --build build --config Release --parallel 2
+      - run: cmake -S . -B build32 -A Win32
+      - run: cmake --build build32 --config Release --parallel 2
+      - run: cmake -S aviutl2 -B build64 -A x64
+      - run: cmake --build build64 --config Release --parallel 2
       - uses: actions/upload-artifact@v4
         with:
           name: AviUtlPathDraw
-          path: build/Release/path_draw.auf
+          path: |
+            build32/Release/path_draw.auf
+            build64/Release/PathDraw2.aux2

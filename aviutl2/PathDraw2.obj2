@@ -1,0 +1,29 @@
+--label:Path Draw
+--information:編集点をプレビューで動かせるベジェ曲線
+--require:2003500
+--value@points:編集点,{-120,50,0,-70,120,50}
+--track@width:線幅,0,500,12,0.1
+--color@ink:色,0x20d4eb
+--check@linear:直線,0
+--check@round:丸端,1
+--check@fill:塗りつぶし,0
+--check@use_styles:元のパス別設定を使う,0
+--string@styles:取り込んだパス,
+--hide@styles
+--hide@width:use_styles==1
+--hide@ink:use_styles==1
+--hide@linear:use_styles==1
+--hide@round:use_styles==1
+--hide@fill:use_styles==1
+
+local count = math.floor(#points / 2)
+if count > 0 and count <= 1024 then
+    obj.setanchor("points", count, "small")
+end
+
+local renderer = obj.module("PathDraw2")
+local flags = (linear ~= 0 and 1 or 0) + (round ~= 0 and 2 or 0) + (fill ~= 0 and 4 or 0)
+local pixels = renderer.render(obj.screen_w, obj.screen_h, points, styles, use_styles, width, ink, flags)
+if pixels then
+    obj.putpixeldata("object", pixels, obj.screen_w, obj.screen_h, "bgra")
+end
